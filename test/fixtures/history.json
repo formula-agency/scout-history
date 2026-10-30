@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "results": [
+    {"source_id":"101","house_id":"1","floor":3,"square":33.4,"price":4500000,"effective_from":"2026-08-01","effective_to":"2026-09-01"},
+    {"source_id":"101","house_id":"1","floor":3,"square":33.4,"price":4700000,"effective_from":"2026-09-01","effective_to":"2026-10-01"},
+    {"source_id":"101","house_id":"1","floor":3,"square":33.4,"price":5000000,"effective_from":"2026-10-01","effective_to":"9999-12-31"}
+  ]
+}

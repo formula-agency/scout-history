@@ -1,0 +1,14 @@
+{
+  "name": "formula-scout-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-scout.mjs",
+    "fetch:catalog": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-from-catalog.ps1",
+    "import": "node scripts/import-scout.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

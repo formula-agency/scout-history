@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "results": [
+    {"source_id":"101","project_name":"ЖК Лес","house_id":"1","house_name":"Дом 1","floor":3,"square":33.4,"rooms_real":1,"price":5000000,"effective_from":"2026-10-01","item_url":"https://example.test/flat/101"},
+    {"source_id":"102","project_name":"ЖК Лес","house_id":"1","house_name":"Дом 1","floor":5,"square":41.2,"rooms_real":2,"price":6300000,"effective_from":"2026-09-01"},
+    {"source_id":"103","project_name":"ЖК Поле","house_id":"2","house_name":"Дом 2","floor":8,"square":29.8,"rooms_real":1,"price":4300000,"effective_from":"2026-09-01","deleted_flg":true}
+  ]
+}

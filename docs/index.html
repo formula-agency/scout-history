@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271755">
+  <title>История цен квартир — Формула</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">База квартир · Scout</p>
+        <h1 id="page-title">История цен<br>на квартиры</h1>
+        <p class="hero-description">Найдите квартиру и посмотрите, как менялась её цена. Данные открываются из сохранённого снимка, без ожидания загрузки из Scout.</p>
+      </div>
+      <div class="hero-stats" aria-label="Статистика снимка">
+        <div class="hero-stat"><strong id="total-stat">—</strong><span>квартир</span></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="hero-stat"><strong id="history-stat">—</strong><span>с историей цен</span></div>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Поиск квартир">
+      <label class="search-field" for="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="search" type="search" placeholder="Поиск по ЖК, адресу, застройщику или ID" maxlength="120" autocomplete="off">
+      </label>
+      <button id="reset" class="reset-button" type="button">Сбросить</button>
+    </section>
+
+    <section class="filter-bar" aria-label="Фильтры">
+      <label>Жилой комплекс <select id="project"><option value="">Все ЖК</option></select></label>
+      <label>Комнатность <select id="rooms"><option value="">Любая</option></select></label>
+      <label>История цены <select id="change"><option value="">Все квартиры</option><option value="any">Есть изменения</option><option value="down">Подешевели</option><option value="up">Подорожали</option></select></label>
+      <label>Сортировка <select id="sort"><option value="recent">Последние изменения</option><option value="price">Сначала дешевле</option><option value="price_desc">Сначала дороже</option><option value="drop">Наибольшее снижение</option><option value="project">По ЖК</option></select></label>
+    </section>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <div class="workspace">
+      <section class="list-panel" aria-label="Список квартир">
+        <div class="list-heading">
+          <div><span class="section-kicker">Результаты поиска</span><h2>Квартиры</h2></div>
+          <span id="count" class="result-count">Загрузка…</span>
+        </div>
+        <div id="apartments" class="apartments" aria-live="polite"></div>
+        <nav class="pagination" aria-label="Страницы списка">
+          <button id="prev" type="button">← Назад</button>
+          <span id="page"></span>
+          <button id="next" type="button">Далее →</button>
+        </nav>
+      </section>
+      <section id="detail" class="detail-panel" aria-label="История квартиры">
+        <div class="detail-empty">Выберите квартиру в списке, чтобы увидеть её историю цены.</div>
+      </section>
+    </div>
+    <footer class="page-footer"><span id="source-status">Загружаем данные…</span><span>Данные Scout · снимок на дату обновления</span></footer>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('notice').hidden = false;
+      document.getElementById('notice').textContent = 'Этот файл нельзя открыть напрямую. Запустите «Открыть Scout.cmd» в папке проекта — он откроет страницу с данными.';
+      document.getElementById('source-status').textContent = 'Нужен локальный сервер';
+      document.getElementById('count').textContent = 'Нет соединения';
+    }
+  </script>
+  <script src="static-api.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
