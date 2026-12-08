@@ -1,0 +1,50 @@
+name: Update Scout history
+
+on:
+  schedule:
+    # 07:17 in Tyumen (UTC+5); GitHub may start scheduled runs later.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scout-history-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source and last published baseline
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test importer and viewer
+        run: npm test
+      - name: Fetch Scout snapshot
+        env:
+          SCOUT_TOKEN: ${{ secrets.SCOUT_TOKEN }}
+        run: npm run fetch
+      - name: Reject stale or incomplete snapshot
+        run: npm run check:snapshot
+      - name: Build static Pages site
+        run: npm run build:pages
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload verified site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4

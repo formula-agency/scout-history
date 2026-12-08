@@ -5,6 +5,7 @@
   "scripts": {
     "fetch": "node scripts/fetch-scout.mjs",
     "fetch:catalog": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-from-catalog.ps1",
+    "check:snapshot": "node scripts/check-snapshot.mjs",
     "import": "node scripts/import-scout.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "start": "node server.mjs",
